@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My GitHub Pages Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Short description of this site" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-alt: #020617;
+      --fg: #e5e7eb;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.12);
+      --muted: #9ca3af;
+      --border: #1f2937;
+      --radius-lg: 16px;
+      --radius-md: 10px;
+      --shadow-soft: 0 18px 45px rgba(15,23,42,0.7);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0, #020617 55%, #000 100%);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      background: linear-gradient(145deg, rgba(15,23,42,0.96), rgba(2,6,23,0.96));
+      border-radius: 26px;
+      border: 1px solid rgba(148,163,184,0.4);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+
+    @media (max-width: 880px) {
+      body { padding: 16px; }
+      .shell { display: block; }
+    }
+
+    .pane {
+      padding: 26px 30px 30px;
+    }
+
+    .pane--left {
+      border-right: 1px solid rgba(51,65,85,0.9);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.16), transparent 55%);
+    }
+
+    @media (max-width: 880px) {
+      .pane--left { border-right: 0; border-bottom: 1px solid rgba(51,65,85,0.9); }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.24), rgba(15,23,42,0.6));
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #e0f2fe, #38bdf8);
+      box-shadow: 0 0 16px rgba(56,189,248,0.9);
+    }
+
+    h1 {
+      font-size: clamp(28px, 3vw, 34px);
+      letter-spacing: -0.03em;
+      margin: 18px 0 10px;
+    }
+
+    h1 span {
+      color: var(--accent);
+      text-shadow: 0 0 18px rgba(56,189,248,0.4);
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      max-width: 480px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: rgba(15,23,42,0.9);
+      color: #cbd5f5;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.15), rgba(15,23,42,0.98));
+      border: 1px solid rgba(148,163,184,0.32);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(248,250,252,0.05), transparent 55%);
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .card-badge {
+      font-size: 9px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      border: 1px solid rgba(56,189,248,0.7);
+      background: rgba(15,23,42,0.9);
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+
+    .card-body {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 6px;
+      font-size: 12px;
+    }
+
+    .list li {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 8px rgba(22,163,74,0.9);
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-soft {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fecaca, #f97373);
+      box-shadow: 0 0 12px rgba(239,68,68,0.75);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      position: relative;
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.3), rgba(59,130,246,0.9));
+      color: #e5f2ff;
+      box-shadow:
+        0 0 0 1px rgba(59,130,246,0.6),
+        0 12px 30px rgba(30,64,175,0.85);
+      text-decoration: none;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(circle at top, rgba(248,250,252,0.2), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .btn span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .btn-ghost {
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(15,23,42,0.8);
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    .btn-ghost svg {
+      opacity: 0.8;
+    }
+
+    .pane--right {
+      background: radial-gradient(circle at top, rgba(56,189,248,0.07), rgba(15,23,42,1));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid rgba(15,23,42,0.8);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 10px;
+      border-radius: 999px;
+      padding: 3px 10px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--muted);
+      background: rgba(15,23,42,0.9);
+    }
+
+    .console {
+      margin-top: 6px;
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(15,23,42,1), rgba(15,23,42,0.98));
+      border: 1px solid rgba(15,23,42,0.9);
+      box-shadow:
+        0 0 0 1px rgba(15,23,42,0.9),
+        0 18px 45px rgba(15,23,42,1);
+      overflow: hidden;
+    }
+
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: linear-gradient(to right, #020617, #020617);
+      border-bottom: 1px solid rgba(30,64,175,0.7);
+    }
+
+    .dots {
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fed7aa, #fb923c);
+      box-shadow: 0 0 12px rgba(248,113,113,0.9);
+    }
+
+    .dot:nth-child(2) {
+      background: radial-gradient(circle at 30% 30%, #bbf7d0, #22c55e);
+      box-shadow: 0 0 12px rgba(34,197,94,0.9);
+    }
+
+    .dot:nth-child(3) {
+      background: radial-gradient(circle at 30% 30%, #bfdbfe, #3b82f6);
+      box-shadow: 0 0 12px rgba(59,130,246,0.9);
+    }
+
+    .console-title {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .console-body {
+      padding: 12px 13px 13px;
+      background:
+        radial-gradient(circle at top, rgba(15,23,42,0.8), #020617 70%);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 12px;
+      color: #e5e7eb;
+    }
+
+    .line {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      margin-bottom: 4px;
+    }
+
+    .line-prefix {
+      color: #4b5563;
+      flex-shrink: 0;
+    }
+
+    .line-content {
+      white-space: pre-wrap;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 7px;
+      height: 13px;
+      border-radius: 2px;
+      background: rgba(56,189,248,0.9);
+      box-shadow: 0 0 14px rgba(56,189,248,1);
+      animation: pulse 1s infinite alternate;
+      transform: translateY(1px);
+    }
+
+    @keyframes pulse {
+      from { opacity: 1; }
+      to { opacity: 0.2; }
+    }
+
+    .footnote {
+      margin-top: 12px;
+      font-size: 10px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footnote span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spark {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(251,191,36,0.9);
+      box-shadow:
+        0 0 0 2px rgba(251,191,36,0.1),
+        0 0 16px rgba(251,191,36,0.9);
+      background: radial-gradient(circle at 30% 30%, #fef3c7, #f59e0b);
+    }
+
+    .badge-soft {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(56,189,248,0.14);
+      border: 1px solid rgba(56,189,248,0.6);
+      font-size: 10px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="pane pane--left">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>GitHub Pages · Starter</span>
+      </div>
+
+      <h1>
+        Launch your <span>minimal</span><br />project site in minutes.
+      </h1>
+
+      <p class="subtitle">
+        This is a tiny, self-contained landing page you can drop into any GitHub Pages repository and tweak to match your project, team, or personal profile.
+      </p>
+
+      <div class="chips">
+        <div class="chip">Static HTML</div>
+        <div class="chip">Single file</div>
+        <div class="chip">Responsive</div>
+        <div class="chip">Dark theme</div>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-title">
+            Live on GitHub Pages
+            <span class="card-badge">Hosting</span>
+          </div>
+          <p class="card-body">
+            Push this file to your repository’s default branch and enable Pages from Settings → Pages. GitHub handles the build and hosting for you.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-title">
+            Built for quick edits
+            <span class="card-badge">Structure</span>
+          </div>
+          <p class="card-body">
+            Swap copy, add sections, or drop in components. No build tools, frameworks, or external dependencies required.
+          </p>
+        </article>
+      </div>
+
+      <ul class="list">
+        <li>
+          <span class="bullet"></span>
+          <span>Self-contained: HTML + CSS only, no external assets.</span>
+        </li>
+        <li>
+          <span class="bullet"></span>
+          <span>Responsive layout for desktop and mobile.</span>
+        </li>
+        <li>
+          <span class="bullet"></span>
+          <span>Easy to extend into a docs or project hub.</span>
+        </li>
+      </ul>
+
+      <div class="meta">
+        <span><span class="dot-soft"></span> Ready to fork or copy-paste</span>
+        <span>⏱ Deployed in under 5 minutes</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn" href="https://github.com" target="_blank" rel="noreferrer">
+          <span>View on GitHub</span>
+        </a>
+        <a class="btn-ghost" href="#getting-started">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.5 8H11M11 8L7.75 4.75M11 8L7.75 11.25" stroke="#9CA3AF" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Getting started notes
+        </a>
+      </div>
+    </section>
+
+    <section class="pane pane--right">
+      <div>
+        <div class="badge-row">
+          <span class="badge">Main · clean</span>
+          <span class="badge">index.html</span>
+        </div>
+
+        <div class="console">
+          <div class="console-header">
+            <div class="dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <div class="console-title">~/site</div>
+          </div>
+          <div class="console-body">
+            <div class="line">
+              <span class="line-prefix">$</span>
+              <span class="line-content">git clone https://github.com/<strong>your-username</strong>/<strong>your-repo</strong>.git</span>
+            </div>
+            <div class="line">
+              <span class="line-prefix">$</span>
+              <span class="line-content">cd your-repo</span>
+            </div>
+            <div class="line">
+              <span class="line-prefix">$</span>
+              <span class="line-content"># edit index.html and push changes</span>
+            </div>
+            <div class="line">
+              <span class="line-prefix">$</span>
+              <span class="line-content">git add index.html && git commit -m "Customize landing page" && git push</span>
+            </div>
+            <div class="line">
+              <span class="line-prefix">$</span>
+              <span class="line-content"># wait a minute and refresh your GitHub Pages URL <span class="cursor"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footnote" id="getting-started">
+        <span>
+          <span class="spark"></span>
+          Tip: rename titles & links before sharing.
+        </span>
+        <span class="badge-soft">Edit · Commit · Deploy</span>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>
